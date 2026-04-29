@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eat 4 Free | The Restaurant That Pays You Back</title>
+    <meta name="description" content="Join the Eat 4 Free loyalty program. Dine with us, earn points, and enjoy complimentary chef-crafted meals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --primary-red: #D72638;
+            --primary-orange: #F46036;
+            --cream-white: #FDFBF7;
+            --dark-text: #2B1910;
+            --light-gray: #F4F1EC;
+            --success-green: #2ECC71;
+            --font-head: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-text);
+            background-color: var(--cream-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* REUSABLE CLASSES */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        .text-center { text-align: center; }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            border: none;
+            font-family: var(--font-head);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            color: white;
+            box-shadow: 0 4px 15px rgba(215, 38, 56, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(215, 38, 56, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-red);
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary-orange);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(43, 25, 16, 0.6), rgba(215, 38, 56, 0.8));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* HOW IT WORKS SECTION */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-red);
+        }
+
+        .step-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* MENU SECTION */
+        .menu-section {
+            background: var(--light-gray);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.02);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-title {
+            font-size: 1.3rem;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-red);
+        }
+
+        .menu-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .points-badge {
+            display: inline-block;
+            background: #FFF3CD;
+            color: #856404;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid #FFEEBA;
+        }
+
+        /* SOCIAL PROOF SECTION */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-family: var(--font-head);
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-orange);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #444;
+        }
+
+        .author {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* SIGNUP SECTION */
+        .signup-section {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .signup-section h2 {
+            color: white;
+        }
+
+        .signup-section .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .signup-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .signup-form .btn {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .trust-signals {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        .trust-signals span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .success-message {
+            display: none;
+            color: var(--success-green);
+            background: #E8F8F5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark-text);
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            max-width: 1200px;
+            margin-inline: auto;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* ANIMATIONS */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-buttons { flex-direction: column; }
+            .btn { width: 100%; }
+            .section-title { font-size: 2rem; }
+            .stat-number { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Eat <span>4</span> Free</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content fade-up">
+            <h1>Never Pay Full Price For Your Craving Again.</h1>
+            <p>Join the Eat 4 Free Club today. Earn points on every bite, and get a complimentary chef-crafted meal on us after your first 5 visits.</p>
+            <div class="hero-buttons">
+                <a href="#signup" class="btn btn-primary">Start Eating Free Today</a>
+                <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="container fade-up">
+        <div class="text-center">
+            <h2 class="section-title">The Easiest Loyalty Program Ever</h2>
+            <p class="section-subtitle">No punch cards to lose. No complicated tiers. Just great food and fast rewards.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                </div>
+                <h3>1. Dine With Us</h3>
+                <p>Enjoy our mouth-watering menu in-store or order takeout. Every dollar you spend counts.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <h3>2. Earn Fast Points</h3>
+                <p>Get 10 points for every $1 spent. Your points are automatically tracked via your phone number.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect width="20" height="5" x="2" y="7"/><line x1="12" x2="12" y1="22" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                </div>
+                <h3>3. Eat For Free</h3>
+                <p>Redeem your points for appetizers, desserts, or full entrees. It’s that simple.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section fade-up">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Earn Points On Our Best Sellers</h2>
+                <p class="section-subtitle">Every dish brings you closer to your next free meal.</p>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-8315ea07520c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fire-Roasted Ribeye" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Fire-Roasted Ribeye</h3>
+                            <span class="menu-price">$32</span>
+                        </div>
+                        <p class="menu-desc">12oz grass-fed ribeye, garlic herb butter, served with truffle mashed potatoes and grilled asparagus.</p>
+                        <div class="points-badge">+ Earn 320 Points</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tuscan Truffle Pasta" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Tuscan Truffle Pasta</h3>
+                            <span class="menu-price">$24</span>
+                        </div>
+                        <p class="menu-desc">Handmade fettuccine tossed in a rich wild mushroom cream sauce, finished with white truffle oil.</p>
+                        <div class="points-badge">+ Earn 240 Points</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Citrus Glazed Salmon" class="menu-img">
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Citrus Glazed Salmon</h3>
+                            <span class="menu-price">$28</span>
+                        </div>
+                        <p class="menu-desc">Pan-seared Atlantic salmon with a tangy citrus glaze, served over wild rice and roasted carrots.</p>
+                        <div class="points-badge">+ Earn 280 Points</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social-proof" class="container fade-up">
+        
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" data-target="15240">0</div>
+                <div class="stat-label">Happy Members</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="8650">0</div>
+                <div class="stat-label">Free Meals Served</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="4.9">0</div>
+                <div class="stat-label">Average Star Rating</div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <h2 class="section-title">Don't Just Take Our Word For It</h2>
+            <p class="section-subtitle">See what our loyal diners have to say.</p>
+        </div>
+
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"I literally had a free steak dinner last night just because I ate here for lunch a few times over the past month. The food is incredible and the rewards are actually attainable."</p>
+                <p class="author">— Sarah Jenkins, Local Foodie</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"Best pasta in the city, hands down. I signed up for the Eat 4 Free club and the 500 bonus points got me a free dessert on my very first visit. Highly recommend!"</p>
+                <p class="author">— Michael T., Verified Diner</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="quote">"Most restaurant loyalty programs take a year to get a free drink. Here, I'm earning entire meals. Plus, the staff always treats you like royalty when you're a member."</p>
+                <p class="author">— Emily R., Regular Customer</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="signup" class="signup-section fade-up">
+        <div class="container">
+            <h2 class="section-title">Claim Your Free 500 Points Now.</h2>
+            <p class="section-subtitle">Enter your details below to join the club instantly. That's halfway to your first free appetizer!</p>
+
+            <form id="loyalty-form" class="signup-form">
+                <div class="form-group">
+                    <label for="name">First Name</label>
+                    <input type="text" id="name" placeholder="Enter your first name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your best email" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Start Eating Free Today</button>
+                
+                <div class="trust-signals">
+                    <span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        100% Free to Join
+                    </span>
+                    <span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        No Credit Card Needed
+                    </span>
+                    <span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Cancel Anytime
+                    </span>
+                </div>
+            </form>
+
+            <div id="success-message" class="success-message">
+                🎉 Success! Welcome to the club! Check your email for your instant 500 bonus points and member dashboard link.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Eat 4 Free</h4>
+                <p>Elevating your dining experience while rewarding your loyalty. Because great food tastes better when it's free.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Location & Hours</h4>
+                <ul>
+                    <li>123 Culinary Avenue</li>
+                    <li>Foodville, CA 90210</li>
+                    <li>Mon - Thu: 11am - 10pm</li>
+                    <li>Fri - Sun: 11am - 11pm</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#how-it-works">How Rewards Work</a></li>
+                    <li><a href="#">Member Login</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li>(555) 123-4567</li>
+                    <li>hello@eat4free.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Eat 4 Free Restaurant. All rights reserved. 
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Scroll Reveal Animation via Intersection Observer
+            const fadeUpElements = document.querySelectorAll('.fade-up');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // If element contains counters, trigger them
+                        if(entry.target.querySelector('.stat-number')) {
+                            startCounters();
+                        }
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeUpElements.forEach(el => observer.observe(el));
+
+            // 2. Stats Counter Animation
+            let countersStarted = false;
+            
+            function startCounters() {
+                if(countersStarted) return;
+                countersStarted = true;
+
+                const counters = document.querySelectorAll('.stat-number');
+                const speed = 200; // lower is slower
+
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText.replace(/,/g, '');
+                        
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            // Format number based on if it's a decimal (like 4.9 rating)
+                            if(target % 1 !== 0) {
+                                counter.innerText = (count + inc).toFixed(1);
+                            } else {
+                                counter.innerText = Math.ceil(count + inc).toLocaleString();
+                            }
+                            setTimeout(updateCount, 15);
+                        } else {
+                            if(target % 1 !== 0) {
+                                counter.innerText = target.toFixed(1);
+                            } else {
+                                counter.innerText = target.toLocaleString() + "+";
+                            }
+                        }
+                    };
+                    updateCount();
+                });
+            }
+
+            // 3. Form Submission Handling (Simulated)
+            const form = document.getElementById('loyalty-form');
+            const successMsg = document.getElementById('success-message');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent page reload
+                
+                // Simulate API call/processing
+                const btn = form.querySelector('button');
+                const originalText = btn.innerText;
+                btn.innerText = "Securing your points...";
+                btn.style.opacity = "0.7";
+                btn.style.pointerEvents = "none";
+
+                setTimeout(() => {
+                    form.style.display = 'none';
+                    successMsg.style.display = 'block';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
